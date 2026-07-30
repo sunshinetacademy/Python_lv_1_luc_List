@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python - القوائم Lists 🎒</title>
+<script src="https://skulpt.org/static/skulpt.min.js"></script>
+<script src="https://skulpt.org/static/skulpt-stdlib.js"></script>
+<style>
+:root {
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #ec4899;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --gray: #64748b;
+  --code-bg: #1e1e1e;
+  --code-text: #d4d4d4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+  color: var(--dark);
+  line-height: 1.8;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header .subtitle {
+  font-size: 1.3rem;
+  opacity: 0.95;
+  margin-bottom: 10px;
+}
+
+.header .quote {
+  font-style: italic;
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.big-emoji {
+  font-size: 5rem;
+  margin: 20px 0;
+  display: block;
+}
+
+.content { padding: 40px; }
+
+.section {
+  margin-bottom: 50px;
+  padding: 30px;
+  background: var(--light);
+  border-radius: 15px;
+  border-right: 5px solid var(--primary);
+}
+
+.section h2 {
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--primary);
+}
+
+.section h3 {
+  color: var(--secondary);
+  font-size: 1.4rem;
+  margin: 25px 0 15px;
+}
+
+.section h4 {
+  color: var(--dark);
+  font-size: 1.2rem;
+  margin: 20px 0 10px;
+}
+
+.section p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  color: #334155;
+}
+
+.section ul, .section ol {
+  padding-right: 25px;
+  margin: 15px 0;
+}
+
+.section li {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+.review-box {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+  border: 2px solid var(--warning);
+}
+
+.review-box h3 { color: #92400e; }
+
+.review-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.review-box li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #d97706;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.compare-table th {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.compare-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.compare-table tr:nth-child(even) { background: #f8fafc; }
+.compare-table tr:hover { background: #e0e7ff; }
+
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+  direction: ltr;
+  text-align: left;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.95rem;
+  overflow-x: auto;
+  border-right: 4px solid var(--accent);
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.kw { color: #c586c0; font-weight: bold; }
+.fn { color: #dcdcaa; }
+.str { color: #ce9178; }
+.num { color: #b5cea8; }
+.cmt { color: #6a9955; font-style: italic; }
+.var { color: #9cdcfe; }
+
+.callout {
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-right: 5px solid;
+  font-size: 1.05rem;
+}
+
+.callout-info { background: #dbeafe; border-color: var(--info); }
+.callout-tip { background: #d1fae5; border-color: var(--success); }
+.callout-warn { background: #fee2e2; border-color: var(--danger); }
+.callout-star { background: #fef3c7; border-color: var(--warning); }
+
+.callout h4 { margin-top: 0; margin-bottom: 10px; }
+
+.level-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.level-1 { background: var(--success); }
+.level-2 { background: var(--warning); }
+.level-3 { background: var(--danger); }
+.level-4 { background: var(--accent); }
+
+.ide {
+  background: white;
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.ide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed #e2e8f0;
+}
+
+.ide-title {
+  font-weight: bold;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.ide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.ide-editor {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.95rem;
+  direction: ltr;
+  text-align: left;
+  min-height: 200px;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  outline: none;
+}
+
+.ide-output {
+  background: #000;
+  color: #0f0;
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.95rem;
+  direction: ltr;
+  text-align: left;
+  min-height: 200px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.simulator {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 3px solid var(--warning);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.simulator h3 { color: #92400e; margin-bottom: 20px; }
+
+.simulator-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.control-group {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.control-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.control-group input, .control-group select {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.quiz-container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.quiz-question {
+  background: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-right: 4px solid var(--primary);
+}
+
+.quiz-question h4 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.quiz-options { display: grid; gap: 10px; }
+
+.quiz-option {
+  background: white;
+  border: 2px solid #e2e8f0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+.quiz-option:hover {
+  border-color: var(--primary);
+  background: #e0e7ff;
+  transform: translateX(-5px);
+}
+
+.quiz-option.correct {
+  background: #d1fae5;
+  border-color: var(--success);
+  font-weight: bold;
+}
+
+.quiz-option.wrong {
+  background: #fee2e2;
+  border-color: var(--danger);
+}
+
+.quiz-score {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  padding: 20px;
+  background: linear-gradient(135deg, #e0e7ff, #ddd6fe);
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.tasks-container {
+  background: linear-gradient(135deg, #ddd6fe, #e0e7ff);
+  padding: 25px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+.task {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border-right: 5px solid;
+}
+
+.task-easy { border-color: var(--success); }
+.task-medium { border-color: var(--warning); }
+.task-hard { border-color: var(--danger); }
+.task-creative { border-color: var(--accent); }
+
+.task h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.task-points {
+  background: var(--primary);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.hint {
+  background: #fef3c7;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  border-right: 3px solid var(--warning);
+}
+
+.summary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin: 30px 0;
+}
+
+.summary h2 {
+  color: white;
+  border-bottom: 3px solid rgba(255,255,255,0.3);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.summary-item {
+  background: rgba(255,255,255,0.15);
+  padding: 15px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.summary-item h4 {
+  color: #fde68a;
+  margin-bottom: 8px;
+}
+
+.next-lecture {
+  background: linear-gradient(135deg, #ec4899, #f59e0b);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.next-lecture h2 { color: white; border: none; }
+.next-lecture .big-emoji { font-size: 4rem; }
+
+.footer-quote {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #f8fafc, #e0e7ff);
+  border-radius: 15px;
+  margin: 30px 0;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+
+.footer-quote p { margin: 10px 0; }
+
+.project-block {
+  background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+  border: 3px solid var(--accent);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.project-block h3 { color: var(--accent); margin-bottom: 15px; }
+
+.list-visual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.list-item {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 2px solid var(--info);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+  position: relative;
+}
+
+.list-index {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--danger);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+.list-val {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 2rem; }
+  .section { padding: 20px; }
+  .ide-content { grid-template-columns: 1fr; }
+  .compare-table { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+  <span class="big-emoji">🎒</span>
+  <h1>Python - القوائم Lists</h1>
+  <div class="subtitle">تخزين مجموعة من العناصر في مكان واحد! 🚂</div>
+  <div class="quote">"علّم الكمبيوتر كيف يرتب أغراضه في شنطة واحدة!"</div>
+</div>
+
+<div class="content">
+
+<!-- مراجعة -->
+<div class="section">
+  <h2>🏆 مراجعة سريعة - ما تعلمناه سابقاً</h2>
+  <p>أنت الآن تمتلك أدوات قوية للتحكم في البرنامج!</p>
+
+  <div class="review-box">
+    <h3>✅ المحاضرات السابقة:</h3>
+    <ul>
+      <li>✅ <strong>المتغيرات وأنواع البيانات</strong></li>
+      <li>✅ <strong>الشروط</strong> <code>if / elif / else</code></li>
+      <li>✅ <strong>الحلقة</strong> <code>for</code> (للتكرار لعدد محدد)</li>
+      <li>✅ <strong>الحلقة</strong> <code>while</code> (للتكرار بشرط)</li>
+    </ul>
+  </div>
+
+  <h3>🎯 اليوم:</h3>
+  <ul>
+    <li>🆕 أداة جديدة قوية: <strong>القوائم (Lists)</strong></li>
+    <li>🔗 دمجها مع <code>for</code> و <code>if</code></li>
+    <li>🎮 بناء نظام حقيبة المغامر (Inventory)!</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <h4>🤔 سؤال سريع للمراجعة:</h4>
+    <p>لو عندك 5 متغيرات لأسماء أصدقائك، كم متغير هتحتاج تعرفه؟</p>
+    <ul style="list-style: none; padding: 0;">
+      <li>◻️ متغير واحد فقط</li>
+      <li>◼️ 5 متغيرات منفصلة (صعب التذكر!) 😓</li>
+      <li>◻️ لا شيء</li>
+    </ul>
+    <p><strong>الحل اليوم:</strong> متغير واحد بس يحفظ كل الأسماء! 🎒</p>
+  </div>
+</div>
+
+<!-- التشبيه الذهني -->
+<div class="section">
+  <h2>🧠 التشبيه الذهني - شنطة المدرسة! 🎒</h2>
+  
+  <p>كل يوم وأنت رايح المدرسة، بتاخد شنطة فيها حاجات كتير:</p>
+
+  <div class="list-visual">
+    <div class="list-item">
+      <div class="list-index">0</div>
+      <div class="list-val">📚</div>
+      <small>كتاب</small>
+    </div>
+    <div class="list-item">
+      <div class="list-index">1</div>
+      <div class="list-val">✏️</div>
+      <small>قلم</small>
+    </div>
+    <div class="list-item">
+      <div class="list-index">2</div>
+      <div class="list-val">📏</div>
+      <small>مسطرة</small>
+    </div>
+    <div class="list-item">
+      <div class="list-index">3</div>
+      <div class="list-val">🥪</div>
+      <small>سندوتش</small>
+    </div>
+  </div>
+
+  <p>الشنطة دي اسمها <strong>List</strong> في بايثون!</p>
+  <p>كل عنصر جواها ليه <strong>رقم</strong> (Index) عشان نعرفه ونوصله.</p>
+
+  <div class="callout callout-warn">
+    <h4>⚠️ فخ الكمبيوتر الكبير: العد من الصفر!</h4>
+    <p>الكمبيوتر (وبايثون) غريب شوية! هو بيبدأ عد العناصر من <strong>صفر (0)</strong> مش من واحد (1)!</p>
+    <ul>
+      <li>🎒 أول عنصر = رقم <code>0</code></li>
+      <li>🎒 ثاني عنصر = رقم <code>1</code></li>
+      <li>🎒 ثالث عنصر = رقم <code>2</code></li>
+    </ul>
+  </div>
+
+  <div class="callout callout-info">
+    <h4>🎮 مثال من الألعاب!</h4>
+    <p>في لعبة Minecraft، الحقيبة (Inventory) هي List فيها:</p>
+    <ul>
+      <li>⚔️ أسلحة</li>
+      <li>🛡️ دروع</li>
+      <li>🧪 جرعات</li>
+      <li>🍖 طعام</li>
+    </ul>
+    <p>كل عنصر في الحقيبة ليه رقم! 🎯</p>
+  </div>
+</div>
+
+<!-- الأهداف -->
+<div class="section">
+  <h2>🎯 أهداف اليوم</h2>
+  <ul>
+    <li>📦 إنشاء القوائم باستخدام <code>[]</code></li>
+    <li>🔢 الوصول للعناصر باستخدام الـ Index</li>
+    <li>✏️ تعديل العناصر الموجودة</li>
+    <li>➕ إضافة عناصر جديدة <code>append()</code></li>
+    <li>🗑️ حذف العناصر <code>remove()</code></li>
+    <li>📏 معرفة عدد العناصر <code>len()</code></li>
+    <li>🔄 المرور على القائمة باستخدام <code>for</code></li>
+    <li>🎮 بناء مشروع حقيبة المغامر</li>
+  </ul>
+</div>
+
+<!-- المستوى الأول -->
+<div class="section">
+  <h2><span class="level-badge level-1">المستوى الأول</span> 🟢 الإنشاء والوصول</h2>
+
+  <div class="callout callout-info">
+    <h4>📐 الشكل العام:</h4>
+    <div class="code-block"><span class="var">my_list</span> = [<span class="str">"item1"</span>, <span class="str">"item2"</span>, <span class="str">"item3"</span>]</div>
+    <p>نستخدم الأقواس المربعة <code>[]</code> ونفصل بين العناصر بفاصلة <code>,</code></p>
+  </div>
+
+  <h3>🐍 مثال 1: إنشاء قائمة فواكه</h3>
+  <div class="code-block"><span class="var">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"orange"</span>]
+
+<span class="fn">print</span>(fruits)</div>
+
+  <h3>🐍 مثال 2: الوصول لعنصر معين (Index)</h3>
+  <div class="code-block"><span class="var">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"orange"</span>]
+
+<span class="fn">print</span>(fruits[<span class="num">0</span>])  <span class="cmt"># apple (العنصر الأول)</span>
+<span class="fn">print</span>(fruits[<span class="num">1</span>])  <span class="cmt"># banana (العنصر الثاني)</span>
+<span class="fn">print</span>(fruits[<span class="num">2</span>])  <span class="cmt"># orange (العنصر الثالث)</span></div>
+
+  <h3>🐍 مثال 3: الوصول من الآخر (-1 سحر!)</h3>
+  <div class="code-block"><span class="var">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"orange"</span>]
+
+<span class="fn">print</span>(fruits[-<span class="num">1</span>])  <span class="cmt"># orange (آخر عنصر! 🪄)</span>
+<span class="fn">print</span>(fruits[-<span class="num">2</span>])  <span class="cmt"># banana (قبل الأخير)</span></div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor1">games = ["Minecraft", "Roblox", "Fortnite", "FIFA"]
+
+print("كل الألعاب:", games)
+print("أول لعبة:", games[0])
+print("ثالث لعبة:", games[2])
+print("آخر لعبة:", games[-1])</div>
+      <div class="ide-output" id="output1">اضغط Run ▶</div>
+    </div>
+    <button class="btn" onclick="runCode('editor1', 'output1')">▶ Run Code</button>
+  </div>
+
+  <div class="callout callout-tip">
+    <h4>💡 ملاحظات مهمة:</h4>
+    <ul>
+      <li>✅ أول عنصر رقمه <code>0</code> مش <code>1</code></li>
+      <li>✅ <code>-1</code> يعني آخر عنصر (سحر بايثون!)</li>
+      <li>✅ لو كتبت رقم أكبر من حجم القائمة، هتحصل على <strong>خطأ</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- المستوى الثاني -->
+<div class="section">
+  <h2><span class="level-badge level-2">المستوى الثاني</span> 🟡 التعديل والإضافة</h2>
+
+  <h3>🐍 مثال 4: تعديل عنصر موجود</h3>
+  <div class="code-block"><span class="var">colors</span> = [<span class="str">"red"</span>, <span class="str">"blue"</span>, <span class="str">"green"</span>]
+
+<span class="cmt"># غيرنا blue إلى yellow</span>
+colors[<span class="num">1</span>] = <span class="str">"yellow"</span>
+
+<span class="fn">print</span>(colors)  <span class="cmt"># ['red', 'yellow', 'green']</span></div>
+
+  <h3>🐍 مثال 5: إضافة عنصر في النهاية append()</h3>
+  <div class="code-block"><span class="var">backpack</span> = [<span class="str">"book"</span>, <span class="str">"pen"</span>]
+
+<span class="cmt"># أضفنا عنصر جديد في النهاية</span>
+backpack.<span class="fn">append</span>(<span class="str">"laptop"</span>)
+backpack.<span class="fn">append</span>(<span class="str">"water"</span>)
+
+<span class="fn">print</span>(backpack)</div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor2">scores = [10, 20, 30]
+
+print("Before:", scores)
+
+# تعديل أول عنصر
+scores[0] = 50
+
+# إضافة عناصر جديدة
+scores.append(40)
+scores.append(60)
+
+print("After:", scores)</div>
+      <div class="ide-output" id="output2">اضغط Run ▶</div>
+    </div>
+    <button class="btn" onclick="runCode('editor2', 'output2')">▶ Run Code</button>
+  </div>
+</div>
+
+<!-- المستوى الثالث -->
+<div class="section">
+  <h2><span class="level-badge level-3">المستوى الثالث</span> 🔴 الحذف والطول</h2>
+
+  <h3>🐍 مثال 6: حذف عنصر remove()</h3>
+  <div class="code-block"><span class="var">animals</span> = [<span class="str">"cat"</span>, <span class="str">"dog"</span>, <span class="str">"lion"</span>]
+
+<span class="cmt"># حذف dog من القائمة</span>
+animals.<span class="fn">remove</span>(<span class="str">"dog"</span>)
+
+<span class="fn">print</span>(animals)  <span class="cmt"># ['cat', 'lion']</span></div>
+
+  <h3>🐍 مثال 7: معرفة عدد العناصر len()</h3>
+  <div class="code-block"><span class="var">friends</span> = [<span class="str">"Ali"</span>, <span class="str">"Sara"</span>, <span class="str">"Omar"</span>]
+
+<span class="fn">print</span>(<span class="str">"عدد الأصدقاء:"</span>, <span class="fn">len</span>(friends))  <span class="cmt"># 3</span></div>
+
+  <div class="callout callout-warn">
+    <h4>⚠️ تحذير مهم:</h4>
+    <p>لو استخدمت <code>remove()</code> على عنصر <strong>غير موجود</strong> في القائمة، البرنامج سيعطي <strong>خطأ (Error)</strong> ويتوقف!</p>
+  </div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor3">shopping = ["apple", "milk", "bread", "juice"]
+
+print("Before:", shopping)
+print("Count:", len(shopping))
+
+# حذف عنصر
+shopping.remove("milk")
+print("\nAfter removing milk:", shopping)
+print("New count:", len(shopping))</div>
+      <div class="ide-output" id="output3">اضغط Run ▶</div>
+    </div>
+    <button class="btn" onclick="runCode('editor3', 'output3')">▶ Run Code</button>
+  </div>
+</div>
+
+<!-- المستوى الرابع -->
+<div class="section">
+  <h2><span class="level-badge level-4">المستوى الرابع</span> 🟣 دمج Lists مع for و if</h2>
+  <p>هنا تظهر القوة الحقيقية! المرور على كل عنصر في القائمة بسهولة.</p>
+
+  <div class="callout callout-star">
+    <h4>🌟 ربط رائع بالمحاضرات السابقة!</h4>
+    <p>هنستخدم <code>for</code> (من المحاضرة السابقة) عشان نمر على كل عنصر في الـ List!</p>
+  </div>
+
+  <h3>🐍 مثال 8: المرور على القائمة بـ for</h3>
+  <div class="code-block"><span class="var">fruits</span> = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"orange"</span>]
+
+<span class="kw">for</span> fruit <span class="kw">in</span> fruits:
+    <span class="fn">print</span>(<span class="str">"I like"</span>, fruit)</div>
+
+  <h3>🐍 مثال 9: البحث والفلترة بـ if</h3>
+  <div class="code-block"><span class="var">scores</span> = [<span class="num">85</span>, <span class="num">40</span>, <span class="num">90</span>, <span class="num">30</span>, <span class="num">75</span>]
+
+<span class="kw">for</span> score <span class="kw">in</span> scores:
+    <span class="kw">if</span> score >= <span class="num">50</span>:
+        <span class="fn">print</span>(score, <span class="str">"✅ ناجح"</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(score, <span class="str">"❌ راسب"</span>)</div>
+
+  <h3>🐍 مثال 10: حساب المجموع</h3>
+  <div class="code-block"><span class="var">numbers</span> = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>]
+
+<span class="var">total</span> = <span class="num">0</span>
+
+<span class="kw">for</span> num <span class="kw">in</span> numbers:
+    total = total + num
+
+<span class="fn">print</span>(<span class="str">"المجموع:"</span>, total)  <span class="cmt"># 100</span></div>
+
+  <div class="ide">
+    <div class="ide-header">
+      <span class="ide-title">🎮 جربها بنفسك - فلترة الأرقام</span>
+    </div>
+    <div class="ide-content">
+      <div class="ide-editor" contenteditable="true" id="editor4">numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+print("🔍 الأرقام الزوجية فقط:")
+for num in numbers:
+    if num % 2 == 0:
+        print(num, "✨")
+
+print("\n🧮 المجموع الكلي:")
+total = 0
+for num in numbers:
+    total = total + num
+print("Total =", total)</div>
+      <div class="ide-output" id="output4">اضغط Run ▶</div>
+    </div>
+    <button class="btn btn-primary" onclick="runCode('editor4', 'output4')">▶ Run Code</button>
+  </div>
+</div>
+
+<!-- المحاكي -->
+<div class="simulator">
+  <h3>🛒 محاكي قائمة التسوق</h3>
+  <p>جرب بنفسك! أضف أو احذف عناصر من القائمة:</p>
+
+  <div class="simulator-controls">
+    <div class="control-group">
+      <label>أضف عنصر:</label>
+      <input type="text" id="sim-item" value="Milk">
+    </div>
+    <div class="control-group">
+      <label>العملية:</label>
+      <select id="sim-action">
+        <option value="append">➕ إضافة (append)</option>
+        <option value="remove">🗑️ حذف (remove)</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="runSimulator()">▶️ شغّل الكود</button>
+
+  <div class="code-block" style="margin-top: 15px;">
+<span class="var">cart</span> = [<span class="str">"Apple"</span>, <span class="str">"Bread"</span>]
+<span class="var">item</span> = <span class="str">"<span id="code-item">Milk</span>"</span>
+
+<span id="code-action">cart.append(item)</span>
+
+<span class="fn">print</span>(<span class="str">"Cart:"</span>, cart)
+<span class="fn">print</span>(<span class="str">"Total:"</span>, <span class="fn">len</span>(cart))
+  </div>
+
+  <div style="margin-top: 15px;">
+    <strong>📤 النتيجة:</strong>
+    <div class="ide-output" id="sim-output" style="margin-top: 10px; min-height: 80px;">
+اضغط "شغّل الكود" لرؤية النتيجة...
+    </div>
+  </div>
+</div>
+
+<!-- المشروع -->
+<div class="section">
+  <h2>🎨 المشروع: حقيبة المغامر (RPG Inventory) ⚔️</h2>
+  <p>هنعمل نظام حقيبة للعبة! نضيف أسلحة، نحذف دروع مكسورة، ونعد العناصر!</p>
+
+  <div class="project-block">
+    <h3>🎮 نظام الحقيبة</h3>
+    <div class="ide" style="height: 480px;">
+      <div class="ide-header">
+        <span class="ide-title">🎮 جرب المشروع</span>
+      </div>
+      <div class="ide-content">
+        <div class="ide-editor" contenteditable="true" id="project1"># ═══════════════════════════════════════
+# 🎒 حقيبة المغامر
+# ═══════════════════════════════════════
+
+inventory = ["Sword", "Shield", "Potion"]
+
+print("🎒 Current Inventory:")
+for item in inventory:
+    print(f"- {item}")
+
+# 1. إضافة عنصر جديد
+print("\n✨ Found a Magic Bow!")
+inventory.append("Magic Bow")
+
+# 2. الدرع انكسر! نحذفه
+print("\n💥 Shield is broken!")
+inventory.remove("Shield")
+
+# 3. شرب الجرعة
+print("\n🧪 Drank the Potion!")
+inventory.remove("Potion")
+
+# 4. عرض الحقيبة النهائية
+print("\n" + "="*30)
+print("🎒 Final Inventory:")
+for item in inventory:
+    print(f"- {item}")
+    
+print(f"\n📊 Total Items: {len(inventory)}")
+
+# 5. البحث عن عنصر
+if "Magic Bow" in inventory:
+    print("\n✅ You have the Magic Bow!")</div>
+        <div class="ide-output" id="projectOut1">اضغط Run ▶</div>
+      </div>
+      <button class="btn btn-primary" onclick="runCode('project1', 'projectOut1')">▶ Run Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- الاختبار -->
+<div class="section">
+  <h2>🧠 اختبر معلوماتك - 10 أسئلة</h2>
+  <p>أجب عن الأسئلة التالية واختبر فهمك!</p>
+
+  <div class="quiz-container">
+    <div class="quiz-score" id="quizScore">النتيجة: 0 / 10</div>
+
+    <div class="quiz-question">
+      <h4>س1: كيف ننشئ قائمة فارغة؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">{}</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 1)">[]</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">()</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 1)">&lt;&gt;</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س2: ما هو الـ Index لأول عنصر في القائمة؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 2)">0</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">1</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">-1</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 2)">first</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س3: ماذا تفعل الدالة append()؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">تحذف عنصر</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">تعدّل عنصر</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 3)">تضيف عنصر في نهاية القائمة</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 3)">تطبع القائمة</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س4: ما ناتج len(["a", "b", "c"])؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">2</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 4)">3</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">4</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 4)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س5: ماذا يعني my_list[-1]؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 5)">أول عنصر</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 5)">آخر عنصر</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 5)">عكس القائمة</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 5)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س6: كيف نحذف قيمة "apple" من القائمة؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 6)">delete("apple")</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 6)">remove("apple")</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 6)">pop("apple")</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 6)">- "apple"</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س7: ما ناتج هذا الكود؟</h4>
+      <div class="code-block">nums = [10, 20]
+nums[0] = 50
+print(nums)</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 7)">[10, 20]</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 7)">[50, 20]</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 7)">[10, 50]</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 7)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س8: كيف نمر على كل عناصر القائمة؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 8)">for item in list:</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 8)">while list:</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 8)">loop list:</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 8)">each list:</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س9: ما نتيجة هذا الكود؟</h4>
+      <div class="code-block">nums = [1, 2, 3]
+total = 0
+for n in nums:
+    total = total + n
+print(total)</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 9)">3</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 9)">6</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 9)">0</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 9)">خطأ</div>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <h4>س10: ماذا يحدث لو حاولت حذف عنصر غير موجود بـ remove()؟</h4>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 10)">لا يحدث شيء</div>
+        <div class="quiz-option" onclick="checkAnswer(this, true, 10)">يحدث خطأ (Error) ويتوقف البرنامج</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 10)">تُمسح القائمة كلها</div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 10)">يُضاف العنصر</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- مهام مميزة -->
+<div class="section">
+  <h2>🎯 5 مهام مميزة - تحدي المبرمجين!</h2>
+  <p>اختر المهمة التي تناسب مستواك وابدأ التحدي!</p>
+
+  <div class="tasks-container">
+    <div class="task task-easy">
+      <h4>
+        🥉 سهل - 20 نقطة
+        <span class="task-points">المهمة 1: قائمة الأصدقاء</span>
+      </h4>
+      <p>أنشئ قائمة تحتوي على أسماء 3 من أصدقائك، ثم اطبع اسم الصديق الثاني.</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> تذكر أن العنصر الثاني الـ Index بتاعه <code>1</code>.
+      </div>
+    </div>
+
+    <div class="task task-easy">
+      <h4>
+        🥉 سهل - 25 نقطة
+        <span class="task-points">المهمة 2: إضافة وتحديث</span>
+      </h4>
+      <p>لديك القائمة <code>games = ["Mario", "Sonic"]</code>. أضف "Zelda" للقائمة، ثم غيّر "Mario" إلى "Peach".</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم <code>append()</code> و <code>games[0] = "Peach"</code>.
+      </div>
+    </div>
+
+    <div class="task task-medium">
+      <h4>
+        🥈 متوسط - 35 نقطة
+        <span class="task-points">المهمة 3: عدّاد العناصر</span>
+      </h4>
+      <p>لديك قائمة أرقام <code>[5, 10, 15, 20, 25]</code>. استخدم <code>for</code> لجمع كل الأرقام وطباعة المجموع النهائي.</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم متغير <code>total = 0</code> قبل الحلقة، وداخلها <code>total = total + num</code>.
+      </div>
+    </div>
+
+    <div class="task task-medium">
+      <h4>
+        🥈 متوسط - 40 نقطة
+        <span class="task-points">المهمة 4: البحث عن الكنز</span>
+      </h4>
+      <p>لديك قائمة <code>["rock", "wood", "gold", "dirt"]</code>. استخدم <code>for</code> و <code>if</code> للبحث عن "gold". لو وجدته اطبع "🏆 Found Gold!".</p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم <code>if item == "gold":</code>
+      </div>
+    </div>
+
+    <div class="task task-creative">
+      <h4>
+        🎨 إبداعي - 60 نقطة
+        <span class="task-points">المهمة 5: نظام المخزن</span>
+      </h4>
+      <p>اصنع نظام مخزن متجر:
+      <br>• قائمة بالمنتجات (5 منتجات على الأقل).
+      <br>• أضف منتج جديد.
+      <br>• احذف منتج نفذ من المخزن.
+      <br>• اطبع كل المنتجات باستخدام <code>for</code>.
+      <br>• اطبع عدد المنتجات المتبقية باستخدام <code>len()</code>.
+      </p>
+      <div class="hint">
+        💡 <strong>تلميح:</strong> استخدم كل الدوال التي تعلمتها اليوم!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- الملخص -->
+<div class="summary">
+  <h2>📋 ملخص المحاضرة</h2>
+
+  <div class="summary-grid">
+    <div class="summary-item">
+      <h4>📦 الإنشاء</h4>
+      <p><code>lst = ["a", "b"]</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔢 الوصول</h4>
+      <p><code>lst[0]</code> أو <code>lst[-1]</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>✏️ التعديل</h4>
+      <p><code>lst[0] = "new"</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>➕ الإضافة</h4>
+      <p><code>lst.append("c")</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🗑️ الحذف</h4>
+      <p><code>lst.remove("a")</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>📏 الطول</h4>
+      <p><code>len(lst)</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔄 التكرار</h4>
+      <p><code>for x in lst:</code></p>
+    </div>
+    <div class="summary-item">
+      <h4>🔍 البحث</h4>
+      <p><code>"a" in lst</code></p>
+    </div>
+  </div>
+
+  <h3>🎯 القواعد الذهبية:</h3>
+  <ul style="list-style: none; padding: 0;">
+    <li>✅ القوائم تستخدم الأقواس المربعة <code>[]</code></li>
+    <li>✅ العد يبدأ دائماً من <strong>الصفر (0)</strong></li>
+    <li>✅ <code>append()</code> تضيف في النهاية</li>
+    <li>✅ <code>remove()</code> تحذف بالقيمة (اسم العنصر)</li>
+    <li>✅ <code>len()</code> ترجع عدد العناصر</li>
+    <li>✅ الـ Lists ممتازة مع حلقات <code>for</code> للمرور على كل العناصر</li>
+    <li>✅ <code>-1</code> هو اختصار سحري للوصول لآخر عنصر</li>
+  </ul>
+</div>
+
+<!-- المحاضرة القادمة -->
+<div class="next-lecture">
+  <span class="big-emoji">📖</span>
+  <h2>المحاضرة القادمة</h2>
+  <h3>القواميس: Dictionaries</h3>
+  <p>تعلّم كيف تخزن البيانات بنظام "المفتاح والقيمة" (Key: Value)!</p>
+  <p>📇 هنعمل دفتر عناوين وقاعدة بيانات حقيقية!</p>
+</div>
+
+<!-- الاقتباس الختامي -->
+<div class="footer-quote">
+  <p>🌟 <strong>تذكروا دائمًا:</strong></p>
+  <p>القوائم = شنطة البرنامج المنظمة 🎒</p>
+  <p>كلما مارست أكثر، أصبحت أقوى! 💪</p>
+  <p>أنتم مبرمجون رائعون! 🚀</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function outf(text) {
+  var el = document.getElementById(window._outId);
+  if (el) {
+    el.innerHTML += text.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;');
+  }
+}
+
+function builtinRead(x) {
+  if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x.filename] === undefined)
+    throw "File not found: '" + x.filename + "'";
+  return Sk.builtinFiles["files"][x.filename];
+}
+
+function runCode(editorId, outId) {
+  window._outId = outId;
+  var editor = document.getElementById(editorId);
+  var prog = editor.innerText || editor.textContent;
+  var out = document.getElementById(outId);
+  out.innerHTML = '';
+  out.style.color = '#0f0';
+  
+  Sk.pre = outId;
+  Sk.configure({
+    output: outf,
+    read: builtinRead,
+    __future__: Sk.python3,
+    inputfun: function(prompt) { return window.prompt(prompt) || ""; },
+    inputfunTakesPrompt: true
+  });
+  
+  Sk.misceval.asyncToPromise(function() {
+    return Sk.importMainWithBody("<stdin>", false, prog, true);
+  }).then(function() {
+  }).catch(function(err) {
+    out.style.color = '#f87171';
+    out.innerHTML = "❌ Error: " + err.toString();
+  });
+}
+
+function runSimulator() {
+  var item = document.getElementById('sim-item').value;
+  var action = document.getElementById('sim-action').value;
+  
+  document.getElementById('code-item').textContent = item;
+  
+  var output = document.getElementById('sim-output');
+  var result = '';
+  
+  var cart = ["Apple", "Bread"];
+  
+  if (action === 'append') {
+    document.getElementById('code-action').textContent = 'cart.append(item)';
+    cart.push(item);
+    result = `Cart: ['Apple', 'Bread', '${item}']<br>Total: ${cart.length}`;
+    output.style.color = '#0f0';
+  } else {
+    document.getElementById('code-action').textContent = 'cart.remove(item)';
+    var index = cart.indexOf(item);
+    if (index > -1) {
+      cart.splice(index, 1);
+      result = `Cart: ${JSON.stringify(cart).replace(/"/g, "'")}<br>Total: ${cart.length}`;
+      output.style.color = '#0f0';
+    } else {
+      result = `❌ Error: '${item}' not found in cart!`;
+      output.style.color = '#f87171';
+    }
+  }
+  
+  output.innerHTML = result;
+}
+
+var score = 0;
+var answered = {};
+
+function checkAnswer(element, isCorrect, qNum) {
+  if (answered[qNum]) return;
+  answered[qNum] = true;
+  
+  var parent = element.parentElement;
+  var options = parent.querySelectorAll('.quiz-option');
+  
+  options.forEach(function(opt) {
+    opt.style.pointerEvents = 'none';
+  });
+  
+  if (isCorrect) {
+    element.classList.add('correct');
+    element.innerHTML += ' ✅';
+    score++;
+  } else {
+    element.classList.add('wrong');
+    element.innerHTML += ' ❌';
+    options.forEach(function(opt) {
+      var onclickAttr = opt.getAttribute('onclick');
+      if (onclickAttr && onclickAttr.includes('true')) {
+        opt.classList.add('correct');
+      }
+    });
+  }
+  
+  document.getElementById('quizScore').textContent = 'النتيجة: ' + score + ' / 10';
+}
+</script>
+
+</body>
+</html>
